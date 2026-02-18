@@ -1,0 +1,13 @@
+<?php
+
+// Конфигурация для Docker окружения
+// Для локального запуска измените host на 'localhost'
+// При установке скопируйте этот файл в db.php и настройте параметры
+
+return [
+    'class' => 'yii\db\Connection',
+    'dsn' => 'mysql:host=db;dbname=short_url_db',
+    'username' => 'short_user',
+    'password' => 'strong_password',
+    'charset' => 'utf8mb4',
+];

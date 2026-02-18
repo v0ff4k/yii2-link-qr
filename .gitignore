@@ -1,0 +1,92 @@
+# Yii2 Framework
+/runtime/*
+!/runtime/.gitignore
+/runtime/cache/*
+!/runtime/cache/.gitignore
+/runtime/logs/*
+!/runtime/logs/.gitignore
+/runtime/debug/*
+!/runtime/debug/.gitignore
+/runtime/mail/*
+!/runtime/mail/.gitignore
+
+/web/assets/*
+!/web/assets/.gitignore
+
+# Composer
+/vendor/
+composer.phar
+composer.lock
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+.project
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+*.log.*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Tests
+/tests/_output/
+/tests/_support/_generated/
+codeception.yml.bak
+
+# Docker
+docker-compose.override.yml
+.docker/
+
+# Database
+*.sql
+*.sqlite
+*.db
+
+# Temporary files
+*.tmp
+*.temp
+*.cache
+*.bak
+*.backup
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini
+
+# Node modules (if using npm/yarn)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Build files
+/build/
+/dist/
+
+# Coverage reports
+/coverage/
+*.coverage
+.phpunit.result.cache
+
+# Yii specific
+yii.bat
+yii_test.bat
+
+# Config files with sensitive data
+/config/db.php
+/config/web.php
+/config/params.php
+/config/console.php
+/config/test.php
+/config/test_db.php

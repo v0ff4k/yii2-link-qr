@@ -1,0 +1,10 @@
+vendor/
+.git/
+.gitignore
+.idea/
+.vscode/
+*.log
+runtime/
+web/assets/
+tests/
+docker/

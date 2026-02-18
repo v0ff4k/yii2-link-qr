@@ -1,0 +1,89 @@
+{
+  "name": "yii2-shortlink-qr-service",
+  "description": "Yii2 Short URL & QR Service",
+  "type": "project",
+  "license": "BSD-3-Clause",
+  "keywords": [
+    "yii2",
+    "framework",
+    "short-url",
+    "url-shortener",
+    "qr-code",
+    "link-shortener"
+  ],
+  "minimum-stability": "stable",
+  "prefer-stable": true,
+  "require": {
+    "php": ">=7.1.0",
+    "yiisoft/yii2": "~2.0.45",
+    "yiisoft/yii2-bootstrap": "~2.0.0",
+    "chillerlan/php-qrcode": "^4.3"
+  },
+  "require-dev": {
+    "yiisoft/yii2-gii": "~2.2.0",
+    "phpunit/phpunit": "<10",
+    "codeception/codeception": "^4.0"
+  },
+  "config": {
+    "process-timeout": 1800,
+    "fxp-asset": {
+      "enabled": false
+    },
+    "optimize-autoloader": true,
+    "sort-packages": true,
+    "allow-plugins": {
+      "yiisoft/yii2-composer": true
+    }
+  },
+  "autoload": {
+    "psr-4": {
+      "app\\": ""
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "tests\\": "tests"
+    }
+  },
+  "scripts": {
+    "post-install-cmd": [
+      "yii\\composer\\Installer::postInstall"
+    ],
+    "post-update-cmd": [
+      "yii\\composer\\Installer::postUpdate"
+    ],
+    "test": [
+      "codecept run"
+    ],
+    "test-unit": [
+      "codecept run unit"
+    ],
+    "test-models": [
+      "codecept run unit models"
+    ],
+    "test-controllers": [
+      "codecept run unit controllers"
+    ],
+    "migrate": [
+      "php yii migrate --interactive=0"
+    ],
+    "migrate-create": [
+      "@php yii migrate/create"
+    ]
+  },
+  "extra": {
+    "yii": {
+      "installer": "yii\\composer\\Installer"
+    },
+    "asset-installer-paths": {
+      "npm-asset-library": "vendor/npm",
+      "bower-asset-library": "vendor/bower"
+    }
+  },
+  "repositories": [
+    {
+      "type": "composer",
+      "url": "https://asset-packagist.org"
+    }
+  ]
+}

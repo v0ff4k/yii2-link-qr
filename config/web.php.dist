@@ -1,0 +1,48 @@
+<?php
+
+$params = require __DIR__ . '/params.php';
+
+return [
+    'id' => 'basic-short-url',
+    'basePath' => dirname(__DIR__),
+    'bootstrap' => ['log'],
+    'aliases' => [
+        '@bower' => '@vendor/bower-asset',
+        '@npm'   => '@vendor/npm-asset',
+    ],
+    'components' => [
+        'request' => [
+            // ВАЖНО: Измените этот ключ на уникальный случайный строку!
+            'cookieValidationKey' => 'YOUR_SECRET_KEY_HERE_CHANGE_IT',
+        ],
+        'cache' => [
+            'class' => 'yii\caching\FileCache',
+        ],
+        'user' => [
+            'identityClass' => 'app\models\User',
+            'enableAutoLogin' => true,
+        ],
+        'errorHandler' => [
+            'errorAction' => 'site/error',
+        ],
+        'log' => [
+            'traceLevel' => YII_DEBUG ? 3 : 0,
+            'targets' => [
+                [
+                    'class' => 'yii\log\FileTarget',
+                    'levels' => ['error', 'warning'],
+                ],
+            ],
+        ],
+        'db' => require __DIR__ . '/db.php',
+        'urlManager' => [
+            'enablePrettyUrl' => true,
+            'showScriptName' => false,
+            'rules' => [
+                'r/<code:\w+>' => 'redirect/go', // Красивая ссылка вида domain.com/r/AbCdEf
+                '<controller>/<action>' => '<controller>/<action>',
+            ],
+        ],
+    ],
+    'params' => $params,
+];

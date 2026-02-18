@@ -1,0 +1,7 @@
+actor: UnitTester
+class_name: UnitTester
+modules:
+    enabled:
+        - Asserts
+        - Yii2:
+            configFile: 'config/test.php'

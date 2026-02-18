@@ -1,0 +1,62 @@
+version: '3.8'
+
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: yii2-link-qr-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker/php/php.ini:/usr/local/etc/php/php.ini
+    depends_on:
+      - db
+    networks:
+      - yii2-network
+    environment:
+      - PHP_IDE_CONFIG=serverName=yii2-link-qr
+      - DB_HOST=db
+      - DB_NAME=short_url_db
+      - DB_USER=short_user
+      - DB_PASSWORD=strong_password
+      - COOKIE_VALIDATION_KEY=${COOKIE_VALIDATION_KEY:-change-this-key-in-production}
+
+  db:
+    image: mysql:8.0
+    container_name: yii2-link-qr-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: short_url_db
+      MYSQL_USER: short_user
+      MYSQL_PASSWORD: strong_password
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - yii2-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: yii2-link-qr-phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: short_user
+      PMA_PASSWORD: strong_password
+      MYSQL_ROOT_PASSWORD: root_password
+    depends_on:
+      - db
+    networks:
+      - yii2-network
+
+networks:
+  yii2-network:
+    driver: bridge
+
+volumes:
+  db_data:

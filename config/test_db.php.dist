@@ -1,0 +1,17 @@
+<?php
+
+// Тестовая конфигурация БД
+// Для Docker используйте host 'db', для локального - 'localhost'
+// При установке скопируйте этот файл в test_db.php и настройте параметры
+
+$host = getenv('DB_HOST') ?: 'localhost';
+$dbname = getenv('DB_NAME') ?: 'short_url_db_test';
+
+return [
+    'class' => 'yii\db\Connection',
+    'dsn' => "mysql:host={$host};dbname={$dbname}",
+    'username' => getenv('DB_USER') ?: 'short_user',
+    'password' => getenv('DB_PASSWORD') ?: 'strong_password',
+    'charset' => 'utf8mb4',
+    'enableSchemaCache' => false,
+];
