@@ -46,7 +46,7 @@ codeception.yml.bak
 
 # Docker
 docker-compose.override.yml
-.docker/
+!.gitkeep
 
 # Database
 *.sql
@@ -73,6 +73,7 @@ yarn-error.log
 # Build files
 /build/
 /dist/
+/vendor/
 
 # Coverage reports
 /coverage/

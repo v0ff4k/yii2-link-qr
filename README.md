@@ -13,11 +13,14 @@
 
 ## Технологический стек
 
-- **Backend**: Yii2 Framework (Basic)
+- **Backend**: Yii2 Framework (Basic) + PHP8.4
 - **База данных**: MySQL 8.0 / MariaDB
 - **Frontend**: jQuery, Bootstrap
 - **QR-коды**: chillerlan/php-qrcode
 - **Веб-сервер**: Apache (в Docker)
+- Статический анализ через phpstan
+- Птостейший тест на phpunit
+- Никакой архитектуры, prod-ready элемент для 1 БД(н-р для k8s-pod)
 
 ## Структура проекта
 

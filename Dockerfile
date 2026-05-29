@@ -1,7 +1,7 @@
-FROM php:7.1-apache
+FROM php:8.4-apache
 
 # Установка системных зависимостей
-RUN apt-get update && apt-get install -y \
+RUN apt-get update -qq && apt-get install -y \
     git \
     curl \
     libpng-dev \

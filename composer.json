@@ -14,15 +14,20 @@
   "minimum-stability": "stable",
   "prefer-stable": true,
   "require": {
-    "php": ">=7.1.0",
-    "yiisoft/yii2": "~2.0.45",
-    "yiisoft/yii2-bootstrap": "~2.0.0",
-    "chillerlan/php-qrcode": "^4.3"
+    "php": "^8.4",
+    "ext-dom": "*",
+    "yiisoft/yii2": "^22.0",
+    "yiisoft/yii2-bootstrap": "^22.0",
+    "chillerlan/php-qrcode": "^6.1"
   },
   "require-dev": {
-    "yiisoft/yii2-gii": "~2.2.0",
-    "phpunit/phpunit": "<10",
-    "codeception/codeception": "^4.0"
+    "yiisoft/yii2-gii": "^22.0",
+    "phpunit/phpunit": "^10.0",
+    "friendsofphp/php-cs-fixer": "^3.12",
+    "phpstan/extension-installer": "^1.0",
+    "phpstan/phpdoc-parser": "^1.0",
+    "phpstan/phpstan": "^1.10",
+    "codeception/codeception": "^4.2"
   },
   "config": {
     "process-timeout": 1800,
