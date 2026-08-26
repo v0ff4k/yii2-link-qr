@@ -71,7 +71,7 @@ project-root/
 - Docker Compose 2.0+
 
 ### Для локального развертывания:
-- PHP 7.1+ (рекомендуется 7.4+ или 8.x)
+- PHP 8.4+ (рекомендуется 8.4 или 8.4+)
 - MySQL 5.7+ или MariaDB 10.2+
 - Composer
 - Веб-сервер (Apache/Nginx)
@@ -97,9 +97,9 @@ docker-compose up -d --build
 ```
 
 Эта команда создаст и запустит три контейнера:
-- **web** - PHP 8.1 + Apache (порт 8080)
-- **db** - MySQL 8.0 (порт 3306)
-- **phpmyadmin** - phpMyAdmin (порт 8081)
+- **web** - PHP 8.4 + Apache2 (внешний порт 8080)
+- **db** - MySQL 8.0 (внутренний порт 3306)
+- **phpmyadmin** - phpMyAdmin(latest) (внешний порт 8081)
 
 #### Шаг 3: Выполнение миграций
 
